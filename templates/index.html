@@ -1,19 +1,41 @@
-from flask import Flask, render_template, request, jsonify
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi aplicación web</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
 
-app = Flask(__name__)
+    <h1>Mi primera aplicación web</h1>
 
-@app.route("/")
-def inicio():
-    return render_template("index.html")
+    <p>Frontend conectado con Python</p>
 
-@app.route("/api/saludo", methods=["POST"])
-def saludo():
-    datos = request.get_json()
-    nombre = datos.get("nombre", "Usuario")
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
 
-    return jsonify({
-        "mensaje": f"Hola {nombre}, bienvenido a mi aplicación web"
-    })
+    <button onclick="saludar()">Enviar</button>
 
-if __name__ == "__main__":
-    app.run(debug=True)
+    <p id="resultado"></p>
+
+    <script>
+        async function saludar() {
+            const nombre = document.getElementById("nombre").value;
+
+            const respuesta = await fetch("/api/saludo", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nombre })
+            });
+
+            const datos = await respuesta.json();
+
+            document.getElementById("resultado").innerText =
+                datos.mensaje;
+        }
+    </script>
+
+</body>
+</html>
