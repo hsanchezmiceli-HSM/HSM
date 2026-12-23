@@ -8,7 +8,7 @@ def inicio():
 
 @app.route("/api/saludo", methods=["POST"])
 def saludo():
-    datos = request.get_json()
+    datos = request.get_json(silent=True) or {}
     nombre = datos.get("nombre", "Usuario")
 
     return jsonify({
