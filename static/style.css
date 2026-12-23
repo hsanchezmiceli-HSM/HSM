@@ -1,19 +1,24 @@
-from flask import Flask, render_template, request, jsonify
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f6f9;
+    padding: 50px;
+}
 
-app = Flask(__name__)
+h1 {
+    color: #2563eb;
+}
 
-@app.route("/")
-def inicio():
-    return render_template("index.html")
+input {
+    padding: 10px;
+    border-radius: 5px;
+}
 
-@app.route("/api/saludo", methods=["POST"])
-def saludo():
-    datos = request.get_json()
-    nombre = datos.get("nombre", "Usuario")
-
-    return jsonify({
-        "mensaje": f"Hola {nombre}, bienvenido a mi aplicación web"
-    })
-
-if __name__ == "__main__":
-    app.run(debug=True)
+button {
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
