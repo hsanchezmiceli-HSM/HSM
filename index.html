@@ -2,10 +2,38 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi servidor web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi aplicación web</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>¡Servidor web funcionando!</h1>
-    <p>Mi primera página alojada en GitHub.</p>
+
+    <h1>Mi aplicación web</h1>
+
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+    <button onclick="saludar()">Enviar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        async function saludar() {
+            const nombre = document.getElementById("nombre").value;
+
+            const respuesta = await fetch("/api/saludo", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nombre })
+            });
+
+            const datos = await respuesta.json();
+
+            document.getElementById("resultado").innerText =
+                datos.mensaje;
+        }
+    </script>
+
 </body>
 </html>
