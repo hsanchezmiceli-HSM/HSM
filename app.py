@@ -1,5 +1,5 @@
 import os
-
+from database import crear_tablas
 from flask import (
     Flask,
     render_template,
@@ -14,6 +14,7 @@ app = Flask(__name__)
 
 # Clave secreta configurada en Render
 app.secret_key = os.environ["SECRET_KEY"]
+crear_tablas()
 
 
 @app.route("/")
