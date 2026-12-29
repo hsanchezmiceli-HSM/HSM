@@ -1,6 +1,6 @@
 import os
 import hmac
-
+import hashlib
 from flask import (
     Flask,
     render_template,
@@ -24,9 +24,19 @@ app.config.update(
 @app.route("/", methods=["GET", "POST"])
 def inicio():
 
-    if session.get("autorizado"):
-        return render_template("panel.html")
+        password_actual = os.environ["ACCESS_PASSWORD"]
 
+version_actual = hashlib.sha256(
+    password_actual.encode()
+).hexdigest()
+
+if (
+    session.get("autorizado")
+    and session.get("version_password") == version_actual
+):
+    return render_template("panel.html")
+
+session.clear()
     error = None
 
     if request.method == "POST":
@@ -40,7 +50,7 @@ def inicio():
         ):
             session.clear()
             session["autorizado"] = True
-
+            session["version_password"] = version_actual
             return redirect(url_for("inicio"))
 
         error = "Contraseña incorrecta"
