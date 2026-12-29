@@ -2,25 +2,33 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Panel privado</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Mi web privada</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
 </head>
+
 <body>
 
-    <h1>Panel de usuario</h1>
+    <h1>Bienvenido a mi web privada</h1>
 
-    <h2>¡Bienvenido!</h2>
+    <p>Has accedido correctamente.</p>
 
-    <p>Has iniciado sesión correctamente.</p>
+    <h2>Información privada</h2>
 
-    <p>Esta es tu área privada.</p>
+    <p>
+        Aquí podrás colocar el contenido
+        que quieras proteger con contraseña.
+    </p>
 
-    <hr>
-
-    <a href="/logout">
-        <button type="button">Cerrar sesión</button>
-    </a>
+    <form method="POST" action="/logout">
+        <button type="submit">
+            Cerrar sesión
+        </button>
+    </form>
 
 </body>
 </html>
