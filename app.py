@@ -1,10 +1,10 @@
 import os
+import hmac
 
 from flask import (
     Flask,
     render_template,
     request,
-    jsonify,
     session,
     redirect,
     url_for
@@ -12,49 +12,47 @@ from flask import (
 
 app = Flask(__name__)
 
-# Clave secreta configurada en Render
 app.secret_key = os.environ["SECRET_KEY"]
 
+app.config.update(
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax"
+)
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def inicio():
-    return render_template("index.html")
+
+    if session.get("autorizado"):
+        return render_template("panel.html")
+
+    error = None
+
+    if request.method == "POST":
+
+        password = request.form.get("password", "")
+        password_correcta = os.environ["ACCESS_PASSWORD"]
+
+        if hmac.compare_digest(
+            password.encode(),
+            password_correcta.encode()
+        ):
+            session.clear()
+            session["autorizado"] = True
+
+            return redirect(url_for("inicio"))
+
+        error = "Contraseña incorrecta"
+
+    return render_template("login.html", error=error)
 
 
-@app.route("/api/saludo", methods=["POST"])
-def saludo():
-    datos = request.get_json(silent=True) or {}
-    nombre = datos.get("nombre", "Usuario")
-
-    return jsonify({
-        "mensaje": f"Hola {nombre}, bienvenido a mi aplicación web"
-    })
-
-
-@app.route("/login")
-def login():
-    return render_template("login.html")
-
-
-@app.route("/registro")
-def registro():
-    return render_template("registro.html")
-
-
-@app.route("/panel")
-def panel():
-    if "usuario_id" not in session:
-        return redirect(url_for("login"))
-
-    return render_template("panel.html")
-
-
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
-    return redirect(url_for("login"))
+    return redirect(url_for("inicio"))
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
