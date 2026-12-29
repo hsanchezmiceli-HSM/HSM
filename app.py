@@ -36,7 +36,7 @@ if (
 ):
     return render_template("panel.html")
 
-session.clear()
+    session.clear()
     error = None
 
     if request.method == "POST":
