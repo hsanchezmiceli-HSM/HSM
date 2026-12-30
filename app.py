@@ -97,7 +97,7 @@ def datos():
         return redirect(url_for("inicio"))
 
     return render_template("datos.html")
-    @app.route("/formularios")
+@app.route("/formularios")
 def formularios():
 
     password_actual = os.environ["ACCESS_PASSWORD"]
