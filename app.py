@@ -80,6 +80,23 @@ def documentos():
         return redirect(url_for("inicio"))
 
     return render_template("documentos.html")
+@app.route("/datos")
+def datos():
+
+    password_actual = os.environ["ACCESS_PASSWORD"]
+
+    version_actual = hashlib.sha256(
+        password_actual.encode()
+    ).hexdigest()
+
+    if (
+        not session.get("autorizado")
+        or session.get("version_password") != version_actual
+    ):
+        session.clear()
+        return redirect(url_for("inicio"))
+
+    return render_template("datos.html")
 @app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
