@@ -1,7 +1,8 @@
 import os
 import hmac
 import hashlib
-
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask import (
     Flask,
     render_template,
@@ -12,7 +13,11 @@ from flask import (
 )
 
 app = Flask(__name__)
-
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    storage_uri="memory://"
+)
 app.secret_key = os.environ["SECRET_KEY"]
 
 app.config.update(
@@ -23,8 +28,8 @@ app.config.update(
 
 
 @app.route("/", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"])
 def inicio():
-
     password_actual = os.environ["ACCESS_PASSWORD"]
 
     version_actual = hashlib.sha256(
